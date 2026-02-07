@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<h1>Détails vente #{{ sale.id }}</h1>
+
+<table border="1">
+<tr>
+    <th>Produit</th>
+    <th>Prix</th>
+    <th>Quantité</th>
+    <th>Total</th>
+</tr>
+{% for i in items %}
+<tr>
+    <td>{{ i.product }}</td>
+    <td>{{ i.price }}</td>
+    <td>{{ i.quantity }}</td>
+    <td>{{ i.total }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Total vente : {{ sale.total }}</h3>
+
+<a href="/">⬅ Retour</a>

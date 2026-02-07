@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+
+    <div class="header">
+        <h1>📊 Gestion des ventes</h1>
+       
+        <div>
+        <a href="/add" class="btn btn-primary">➕ Nouvelle vente</a>
+        <a href="/stats" class="btn btn-secondary">📈 Stats</a>
+        <a href="/export/pdf" class="btn btn-primary">📄 Export PDF</a>
+        <button class="btn btn-secondary" onclick="toggleDark()">🌙</button>
+        <a href="/logout" class="btn btn-danger">🚪 Déconnexion</a>
+    </div>
+    </div>
+
+    <div class="card">
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Actions</th>
+            </tr>
+            {% for s in sales %}
+            <tr>
+                <td>{{ s.date }}</td>
+                <td>{{ s.total }} FCFA</td>
+                <td>
+                    <a class="btn btn-secondary" href="/sale/{{ s.id }}">Voir</a>
+                    <a class="btn btn-primary" href="/edit/{{ s.id }}">Modifier</a>
+                    <a class="btn btn-danger" href="/delete/{{ s.id }}">Supprimer</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+<script>
+function toggleDark() {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+}
+</script>
+
+</div>
+
+

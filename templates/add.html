@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h1>Nouvelle vente</h1>
+
+    <div class="card">
+        <form method="post">
+
+            <div id="products">
+                <div class="product-row">
+                    <input name="product[]" placeholder="Produit">
+                    <input name="price[]" type="number" placeholder="Prix">
+                    <input name="quantity[]" type="number" placeholder="Qté">
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" onclick="addProduct()">➕ Ajouter produit</button>
+            <br><br>
+            <button class="btn btn-primary">Enregistrer</button>
+        </form>
+    </div>
+</div>
